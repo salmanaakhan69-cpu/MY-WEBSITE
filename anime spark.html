@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIME SPARK</title>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME SPARK - Made by Salman</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080811;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #151525;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #c084fc;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.hero {
+  width: 90%;
+  height: 350px;
+  margin: 25px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(45%);
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 35px;
+  transform: translateY(-50%);
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #9333ea;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #c084fc;
+}
+
+.search {
+  text-align: center;
+  margin: 35px;
+}
+
+.search input {
+  width: 80%;
+  max-width: 450px;
+  padding: 15px;
+  border-radius: 30px;
+  border: 2px solid #9333ea;
+  background: #171725;
+  color: white;
+}
+
+h2 {
+  margin: 25px 6%;
+  color: #c084fc;
+}
+
+.anime-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 22px;
+  padding: 20px 6%;
+}
+
+.card {
+  background: #171725;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px #9333ea;
+}
+
+.card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.card h3 {
+  padding: 12px;
+}
+
+footer {
+  background: #151525;
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+  color: #c084fc;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ ANIME SPARK</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#anime">Anime</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img id="banner"
+  src="https://cdn.myanimelist.net/images/anime/1898/142748.jpg"
+  alt="Featured anime">
+
+  <div class="hero-content">
+    <h1 id="bannerTitle">SOLO LEVELING</h1>
+    <p>Welcome to the world of anime!</p>
+    <button onclick="document.getElementById('anime').scrollIntoView()">
+      Explore Anime
+    </button>
+  </div>
+</section>
+
+<div class="search">
+  <input type="text" id="search"
+  placeholder="🔍 Search Anime..."
+  oninput="searchAnime()">
+</div>
+
+<h2 id="anime">🔥 POPULAR ANIME</h2>
+
+<div class="anime-container" id="animeList"></div>
+
+<footer id="about">
+  <h2>ANIME SPARK ⚡</h2>
+  <p>Made with ❤️ by Salman</p>
+  <p>© 2026 Anime Spark</p>
+</footer>
+
+<script>
+
+const anime = [
+ {
+  name: "Solo Leveling",
+  image: "https://cdn.myanimelist.net/images/anime/1898/142748.jpg"
+ },
+ {
+  name: "Tokyo Ghoul",
+  image: "https://cdn.myanimelist.net/images/anime/5/64449.jpg"
+ },
+ {
+  name: "My Hero Academia",
+  image: "https://cdn.myanimelist.net/images/anime/10/78745.jpg"
+ },
+ {
+  name: "Demon Slayer",
+  image: "https://cdn.myanimelist.net/images/anime/1286/99889.jpg"
+ },
+ {
+  name: "Naruto",
+  image: "https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+ },
+ {
+  name: "Jujutsu Kaisen",
+  image: "https://cdn.myanimelist.net/images/anime/1171/109222.jpg"
+ },
+ {
+  name: "Attack on Titan",
+  image: "https://cdn.myanimelist.net/images/anime/10/47347.jpg"
+ },
+ {
+  name: "One Piece",
+  image: "https://cdn.myanimelist.net/images/anime/6/73245.jpg"
+ }
+];
+
+const list = document.getElementById("animeList");
+
+function showAnime(items) {
+  list.innerHTML = "";
+
+  if(items.length === 0) {
+    list.innerHTML = "<h3>No Anime Found!</h3>";
+    return;
+  }
+
+  items.forEach(item => {
+    list.innerHTML += `
+      <div class="card">
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <button onclick="alert('Official viewing link coming soon!')">
+          Watch Anime
+        </button>
+      </div>
+    `;
+  });
+}
+
+showAnime(anime);
+
+// SEARCH FUNCTION
+
+function searchAnime() {
+  const value = document.getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = anime.filter(item =>
+    item.name.toLowerCase().includes(value)
+  );
+
+  showAnime(filtered);
+}
+
+// AUTOMATIC BANNER CHANGE
+
+let current = 0;
+
+function changeBanner() {
+  current = (current + 1) % anime.length;
+
+  document.getElementById("banner").src =
+    anime[current].image;
+
+  document.getElementById("bannerTitle").innerText =
+    anime[current].name.toUpperCase();
+}
+
+setInterval(changeBanner, 4000);
+
+</script>
+
+</body>
+</html>
+
+    
+</body>
+</html>
